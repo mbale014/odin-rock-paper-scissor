@@ -5,21 +5,14 @@ function getComputerChoice() {
     let randomNum = Math.floor(Math.random() * 3) + 1;
     let choice = (randomNum === 1) ? "scissor" : (randomNum === 2) ? "paper" : "rock";
     return choice;
+};
 
-}
-
-function getHumanChoice() {
-    let userInput = String(prompt("Enter your choice: (scissor/ paper/ rock)"));
-    return userInput;
-
-}
 
 let humanScore = 0;
 let computerScore = 0;
-let message = '';
+let message;
 
 function playRound(humanChoice, computerChoice) {
-    humanChoice.toLowerCase();
     if (humanChoice === 'scissor' && computerChoice === 'paper') {
         message = `You win! ${humanChoice} beats ${computerChoice}`;
         humanScore++;
@@ -35,33 +28,33 @@ function playRound(humanChoice, computerChoice) {
         message = `You Lose! ${computerChoice} beats ${humanChoice}`;
         computerScore++;
     }
-    return humanScore && computerScore && message;
-}
+    return [humanScore, computerScore, message];
+};
 
 
-function playGame() {
-    
-    for (let i = 0; i < 5; i++) {
-        const humanSelection = getHumanChoice();
-        const computerSelection = getComputerChoice();
+// function to play the game when clicked
+function playGame(e) {
+    const computerSelection = getComputerChoice();
+    const yourScore = document.querySelector('.player-score span')
+    const pcScore = document.querySelector('.computer-score span')
+    const gameInfo = document.querySelector('.game-info');
 
-        const game = playRound(humanSelection, computerSelection);
-        game;
-        alert(message);
-        console.log(message);
-        alert(`Your score: ${humanScore} \nComputer Score: ${computerScore}`);
-        console.log(`Your score: ${humanScore} \nComputer Score: ${computerScore}`);
+    const [humanScore, computerScore, message] = playRound(e.target.id, computerSelection);
+    gameInfo.lastElementChild.textContent = `You: ${e.target.id} Computer: Loading..`;
+    setTimeout(() => {
+        yourScore.textContent = humanScore;
+        pcScore.textContent = computerScore;
+        gameInfo.firstElementChild.textContent = message;
+        gameInfo.lastElementChild.textContent = `You: ${e.target.id} \nComputer: ${computerSelection}`;
+    }, 1500);
+};
 
-    }   if (humanScore > computerScore) {
-            alert("Congrats! You win!");
-            console.log("Congrats! you win!");
-        } else if (humanScore < computerScore) {
-            alert("You lose!");
-            console.log("You lose!");
-        } else {
-            alert("Its a tie!");
-            console.log("It's a tie!");
-        }   alert(`------ FINAL SCORE ------ \nYour score: ${humanScore} \nComputer score: ${computerScore}`);
-}
 
-playGame();
+const selection = document.querySelectorAll('.btn-select');
+selection.forEach(item => {
+    item.addEventListener('click', playGame);
+});
+
+
+
+

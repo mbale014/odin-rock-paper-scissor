@@ -3,9 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
     <title>Rock paper scissor game</title>
 </head>
 <body>
+    <div class="container">
+        <div class="score-group">
+            <div class="player-score">
+                <p>Your score: <span></span></p>
+            </div>
+            <div class="computer-score">
+                <p>Computer score: <span></span></p>
+            </div>
+        </div>
+        <div class="main-title">
+            Rock Paper Scissor
+        </div>
+        <p class="title">Pick your selection</p>
+        <div class="btn btn-group btn-play">
+            <button id="rock" class="btn-select">🪨 <br>Rock</button>
+            <button id="paper" class="btn-select">📃 <br>Paper</button>
+            <button id="scissor" class="btn-select">✂️ <br>Scissor</button>
+        </div>
+        <div class="game-info">
+            <p></p>
+            <p></p>
+        </div>
+    </div>
+
 
     <script src="./game.js"></script>
     
